@@ -45,45 +45,45 @@ These rules are a first guess. We tune them on real mail.
 
 ## Shortcuts (draft)
 
-| Key | Action |
-|---|---|
-| `J` / `K` | Next / previous |
-| `Return` | Open |
-| `Esc` | Back to list |
-| `E` | Archive |
+| Key             | Action                      |
+| --------------- | --------------------------- |
+| `J` / `K`       | Next / previous             |
+| `Return`        | Open                        |
+| `Esc`           | Back to list                |
+| `E`             | Archive                     |
 | `R` / `A` / `F` | Reply / reply all / forward |
-| `C` | Compose |
-| `S` | Star |
-| `L` | Label |
-| `/` | Search |
-| `⌘Return` | Send |
+| `C`             | Compose                     |
+| `S`             | Star                        |
+| `L`             | Label                       |
+| `/`             | Search                      |
+| `⌘Return`       | Send                        |
 
 ## Technical choices
 
-| Area | Choice | Why |
-|---|---|---|
-| Language and UI | Swift and SwiftUI | Native, and the best one to learn |
-| Minimum OS | macOS 26 | Needed for SwiftUI rich text editing |
-| Mail | Gmail API over `URLSession` | Gmail keeps labels, stars and importance; no IMAP |
-| Sign-in | OAuth, Google app type "Internal" | Limited to your Workspace |
-| Tokens | macOS Keychain | Never in files or git |
-| Sync | Full sync once, then `history.list` on a timer | Push needs a server |
-| Search | Gmail's own search | No local index to build |
-| Message display | Web view for HTML mail | Email is HTML |
-| Compose | SwiftUI `TextEditor` with `AttributedString` | Built-in formatting; we convert to HTML to send |
+| Area            | Choice                                         | Why                                               |
+| --------------- | ---------------------------------------------- | ------------------------------------------------- |
+| Language and UI | Swift and SwiftUI                              | Native, and the best one to learn                 |
+| Minimum OS      | macOS 26                                       | Needed for SwiftUI rich text editing              |
+| Mail            | Gmail API over `URLSession`                    | Gmail keeps labels, stars and importance; no IMAP |
+| Sign-in         | OAuth, Google app type "Internal"              | Limited to your Workspace                         |
+| Tokens          | macOS Keychain                                 | Never in files or git                             |
+| Sync            | Full sync once, then `history.list` on a timer | Push needs a server                               |
+| Search          | Gmail's own search                             | No local index to build                           |
+| Message display | Web view for HTML mail                         | Email is HTML                                     |
+| Compose         | SwiftUI `TextEditor` with `AttributedString`   | Built-in formatting; we convert to HTML to send   |
 
 **Structure:** the UI talks to a `MailService` interface. First a fake one with sample mail, then the Gmail one. Later AI and the personal account plug in the same way.
 
 ## Schedule
 
-| Week | Dates | Build | You learn | Done when |
-|---|---|---|---|---|
-| 1 | Dec 7–13 | Xcode project, inbox list with fake mail | Xcode layout, running an app, views, stacks, text | The inbox looks right |
-| 2 | Dec 14–20 | Thread view, shortcuts, navigation | State, data models, lists, keyboard input | You can click through fake mail by keyboard |
-| 3 | Dec 21–27 | Google sign-in, real inbox | Networking, `async`/`await`, JSON, Keychain | Your real mail appears |
-| 4 | Dec 28 – Jan 3 | Focus rules, stacks, clean threads, archive, star, labels | Logic and tests | You triage real mail in the app |
-| 5 | Jan 4–10 | Reply, compose, attachments, search | Rich text, files, error handling | You send a real reply |
-| 6 | Jan 11–15 | Notifications, fixes, polish, install | Building and installing your own app | You stop opening Gmail in the browser |
+| Week | Dates          | Build                                                     | You learn                                         | Done when                                   |
+| ---- | -------------- | --------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------- |
+| 1    | Dec 7–13       | Xcode project, inbox list with fake mail                  | Xcode layout, running an app, views, stacks, text | The inbox looks right                       |
+| 2    | Dec 14–20      | Thread view, shortcuts, navigation                        | State, data models, lists, keyboard input         | You can click through fake mail by keyboard |
+| 3    | Dec 21–27      | Google sign-in, real inbox                                | Networking, `async`/`await`, JSON, Keychain       | Your real mail appears                      |
+| 4    | Dec 28 – Jan 3 | Focus rules, stacks, clean threads, archive, star, labels | Logic and tests                                   | You triage real mail in the app             |
+| 5    | Jan 4–10       | Reply, compose, attachments, search                       | Rich text, files, error handling                  | You send a real reply                       |
+| 6    | Jan 11–15      | Notifications, fixes, polish, install                     | Building and installing your own app              | You stop opening Gmail in the browser       |
 
 ## Risks
 
