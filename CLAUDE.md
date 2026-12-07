@@ -51,4 +51,5 @@ For every step:
 ## Current status
 
 - Repository set up and plan written.
-- **Next step:** Step 1, create the Xcode project and run the first window.
+- Step 1 done: Xcode project in `HumbleEmail/` builds and runs.
+- **Next step:** Step 2, inbox list with fake mail.
