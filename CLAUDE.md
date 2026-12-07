@@ -52,4 +52,5 @@ For every step:
 
 - Repository set up and plan written.
 - Step 1 done: Xcode project in `HumbleEmail/` builds and runs.
-- **Next step:** Step 2, inbox list with fake mail.
+- Step 2 done: one-column inbox with invented mail (`Email`, `EmailRow`, `ContentView`).
+- **Next step:** Step 3, the first piece of week 2 (thread view, shortcuts, navigation). Plan it first.
